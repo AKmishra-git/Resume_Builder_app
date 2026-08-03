@@ -142,10 +142,6 @@ Register / Login
 
 ---
 
-## 📝 License
 
-This project is open source and available for personal and educational use.
-
----
 
 <p align="center">Built with Next.js, TypeScript, and a genuine dislike of resumes that don't pass ATS screening.</p>
