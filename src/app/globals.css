@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ink: 100 6% 12%;
+  --paper: 60 9% 98%;
+  --surface: 0 0% 100%;
+  --line: 60 6% 88%;
+  --muted: 100 4% 42%;
+  --accent: 154 55% 27%;
+  --accent-soft: 154 40% 94%;
+  --accent-foreground: 0 0% 100%;
+  --danger: 6 74% 45%;
+
+  --font-display-raw: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-body-raw: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono-raw: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.dark {
+  --ink: 60 9% 95%;
+  --paper: 210 8% 8%;
+  --surface: 210 8% 12%;
+  --line: 210 6% 20%;
+  --muted: 60 4% 62%;
+  --accent: 154 48% 45%;
+  --accent-soft: 154 30% 16%;
+  --accent-foreground: 100 6% 8%;
+  --danger: 6 70% 58%;
+}
+
+@theme {
+  --color-ink: hsl(var(--ink));
+  --color-paper: hsl(var(--paper));
+  --color-surface: hsl(var(--surface));
+  --color-line: hsl(var(--line));
+  --color-muted: hsl(var(--muted));
+  --color-accent: hsl(var(--accent));
+  --color-accent-soft: hsl(var(--accent-soft));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-danger: hsl(var(--danger));
+
+  --font-display: var(--font-display-raw);
+  --font-body: var(--font-body-raw);
+  --font-mono: var(--font-mono-raw);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+* {
+  border-color: hsl(var(--line));
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: hsl(var(--paper));
+  color: hsl(var(--ink));
+  font-family: var(--font-body-raw);
+}
+
+.font-display {
+  font-family: var(--font-display-raw);
+}
+.font-mono {
+  font-family: var(--font-mono-raw);
+}
+
+/* subtle paper-grain texture used on the auth brand panel */
+.paper-texture {
+  background-image: radial-gradient(hsl(var(--ink) / 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* focus ring, respects the accent token, always visible for a11y */
+.focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
