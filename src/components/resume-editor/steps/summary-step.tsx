@@ -33,7 +33,9 @@ export function SummaryStep() {
   const [showAi, setShowAi] = React.useState(false);
   const [aiLevel, setAiLevel] = React.useState("midlevel");
   const [desiredRole, setDesiredRole] = React.useState("");
-  const [aiSkills, setAiSkills] = React.useState<string[]>(draft?.skills || []);
+  const [aiSkills, setAiSkills] = React.useState<string[]>(
+  () => draft?.skills?.flatMap((cat) => cat.items) || []
+);
   const [skillInput, setSkillInput] = React.useState("");
   const [generating, setGenerating] = React.useState(false);
 
